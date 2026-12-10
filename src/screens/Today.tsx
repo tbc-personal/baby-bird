@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import {
   clamp,
   computeProgress,
@@ -179,7 +180,7 @@ export function ProgressHeader({
       <div className="head">
         <Arrow direction="back" viewedWeek={viewedWeek} />
         <h1 className="big">
-          {browsing ? `Week ${String(viewedWeek)}` : formatWeeksAndDays(progress)}{' '}
+          {browsing ? `Week ${String(viewedWeek)}` : <WeeksAndDays progress={progress} />}{' '}
           <small>
             {browsing ? formatWeekOffset(offset) : formatDaysRemaining(progress)}
           </small>
@@ -263,6 +264,29 @@ export function WeekCard({
     );
   }
   return <ComparisonCard row={row} units={units} reviewMode={reviewMode} base={BASE_URL} />;
+}
+
+/*
+ * "28 weeks, 3 days", with each half kept whole. At 320px the arrows leave the
+ * heading narrow enough that it broke as "28 weeks, 3 / days", stranding the
+ * unit from its number. Each half is a nowrap span, so the only break left is
+ * after the comma. The text content is unchanged.
+ */
+function WeeksAndDays({ progress }: { progress: Progress }) {
+  const parts = formatWeeksAndDays(progress).split(', ');
+  return (
+    <>
+      {parts.map((part, i) => (
+        <Fragment key={part}>
+          {i > 0 ? ' ' : null}
+          <span className="nowrap">
+            {part}
+            {i < parts.length - 1 ? ',' : null}
+          </span>
+        </Fragment>
+      ))}
+    </>
+  );
 }
 
 export function EmptyState({ title, body }: { title: string; body: string }) {

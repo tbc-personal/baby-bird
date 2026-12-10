@@ -116,6 +116,11 @@ button {
   white-space: nowrap;
 }
 
+/* Keeps a number and its unit on one line, e.g. "3 days" in the headline. */
+.nowrap {
+  white-space: nowrap;
+}
+
 .bar {
   height: 8px;
   background: var(--egg);

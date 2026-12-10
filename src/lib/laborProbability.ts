@@ -170,9 +170,9 @@ export const FIT_RESIDUALS = {
 export interface MixtureParams {
   /** π: the share of pregnancies whose labor starts by the preterm process. */
   readonly pretermWeight: number;
-  /** μ_p, before truncation. */
+  /** μ_p. */
   readonly pretermMean: number;
-  /** σ_p, before truncation. */
+  /** σ_p. */
   readonly pretermSd: number;
   /** μ_t. Symmetric, so this is also the term component's median and mode. */
   readonly termMean: number;
@@ -183,26 +183,19 @@ export interface MixtureParams {
 /**
  * The fitted mixture. Produced by `npm run fit-labor-model`.
  *
- * μ_t and σ_t are solved for: with π fixed by the preterm target, the median
- * and post-term targets are two equations in two unknowns and have an exact
- * solution. π then follows from the preterm target.
+ * σ_t is not fitted: it is Jukic 2013's 10-day spread (`CALIBRATION.termSd`).
+ * That leaves two unknowns for two targets: μ_t is solved for the median and π
+ * for the preterm share. The post-term share is an output, about 15%, and is
+ * reported in `FIT_RESIDUALS` rather than fitted (ADR-005).
  *
- * μ_p and σ_p are assumptions, not fits. The two constraints the preterm
- * component has to meet — that it carries share π and that all of it lands
- * before 37 weeks — leave its shape free, and no source in
- * `docs/research/datayze-features.md` pins it. 245 days (35w0d) with a 14-day
+ * μ_p and σ_p are assumptions, not fits. The preterm component's only real
+ * constraints are that it carries share π and that most of it lands before 37
+ * weeks, which leaves its shape free; no source in
+ * `docs/research/datayze-features.md` pins it. 245 days (35w0d) with an 18-day
  * spread puts the bulk of preterm onset in the late-preterm weeks, which is
- * where most of it is observed. Nothing the app shows past 37 weeks depends on
- * the choice, because the conditional probability re-normalizes; what it does
- * change is the 34–37 week readings, and the sensitivity is documented in the
+ * where most of it is observed. The component is not truncated, so a little of
+ * it lands after 37 weeks. The choice mostly moves the 34–37 week readings; see
  * ADR-005, "The model as it stands".
- *
- * σ_t = 6.83 days is tighter than Jukic 2013 measures the spread of term
- * gestation to be (roughly 10 to 13 days). It is forced by the post-term
- * target: a wider term component puts far more than 6% past 42 weeks. Since the
- * observed 6% is itself depressed by induction, the honest reading is that the
- * fitted σ_t is the spread of *delivered* gestations rather than of untouched
- * ones, and that this model runs slightly narrow past 41 weeks.
  */
 export const LABOR_MODEL: MixtureParams = {
   pretermWeight: 0.078461,

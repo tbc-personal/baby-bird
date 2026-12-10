@@ -128,6 +128,22 @@ describe('the labor screen (mockup 4)', () => {
     expect(screen.getByText(/past 42 weeks/)).toBeInTheDocument();
   });
 
+  it('gates a direct link before 34 weeks instead of showing a pinned curve', () => {
+    save();
+    renderLabor(LABOR_PANEL_FROM_DAY - 1);
+    expect(screen.getByText(/Labor chances start at 34\sweeks/)).toBeInTheDocument();
+    expect(screen.queryByText(/chance labor starts/)).toBeNull();
+    expect(screen.queryByText(/have started labor by this point/)).toBeNull();
+    expect(screen.getByRole('link', { name: '← Today' })).toBeInTheDocument();
+  });
+
+  it('opens at exactly 34w0d', () => {
+    save();
+    renderLabor(LABOR_PANEL_FROM_DAY);
+    expect(screen.queryByText(/Labor chances start at 34\sweeks/)).toBeNull();
+    expect(screen.getByText(/chance labor starts on its own/)).toBeInTheDocument();
+  });
+
   it('hides the panel and persists that choice', async () => {
     const user = userEvent.setup();
     save();

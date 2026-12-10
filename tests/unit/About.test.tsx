@@ -5,6 +5,7 @@ import { SetupScreen } from '../../src/screens/Setup';
 import { AppStateProvider } from '../../src/state';
 import { parseSavedState, STORAGE_KEY } from '../../src/lib/storage';
 import { SKIN_LIST } from '../../src/skins';
+import { FIT_RESIDUALS } from '../../src/lib/laborProbability';
 
 function save() {
   window.localStorage.setItem(
@@ -156,6 +157,16 @@ describe('About, as the lower half of Setup', () => {
     await user.click(screen.getByRole('button', { name: 'Forget my data' }));
     await user.click(screen.getByRole('button', { name: 'Forget it' }));
     expect(window.localStorage.getItem(STORAGE_KEY)).toBeNull();
+  });
+
+  // About once claimed the model was calibrated to 6% past 42 weeks, a target
+  // ADR-005 dropped. It must quote the same figure the labor screen does.
+  it('states the post-term share the model implies, not the old target', () => {
+    save();
+    renderAbout();
+    const share = `${(FIT_RESIDUALS.postTermShare * 100).toFixed(0)}% of pregnancies past 42`;
+    expect(screen.getByText(new RegExp(share))).toBeInTheDocument();
+    expect(screen.queryByText(/6% past 42 weeks/)).toBeNull();
   });
 
   it('disables the forget button when there is nothing saved', () => {
