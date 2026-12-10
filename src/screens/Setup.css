@@ -38,7 +38,8 @@
  * locale-formatted value (e.g. "Aug 21, 2026") plus the calendar glyph, which
  * is wider on iOS's compact control than on desktop; without this override,
  * `width: 100%` loses to that floor and the control spills past the app
- * shell's `--screen-max` instead of shrinking to fit.
+ * shell's `--screen-max` instead of shrinking to fit. That reasoning holds for
+ * Chromium but did not fix iOS on its own; see the date rule below.
  */
 .ctl {
   width: 100%;
@@ -56,10 +57,30 @@
  * The date box carries the same radius as the cards and the primary button.
  * Only the control is ours; the calendar panel the browser opens on top of it
  * is native chrome and cannot be restyled without replacing it outright.
+ *
+ * iOS Safari: PR #7's `min-width: 0` on `.ctl` was not enough. On a real
+ * iPhone (Dec 2026) the control still ran past the right edge, with the value
+ * centered. With its native appearance, WebKit on iOS sizes the date control
+ * from its own widget and ignores `width: 100%`. `appearance: none` makes it
+ * an ordinary box that honors our width (unprefixed is supported from iOS
+ * 15.4); `display: block` stops it sizing as an inline replaced element. The
+ * value then needs explicit left alignment (below), and the min-height stops
+ * the box collapsing when empty, since WebKit draws no placeholder text.
+ * Chromium can't reproduce this; only a real iPhone can confirm the fix.
  */
 .ctl[type='date'] {
+  appearance: none;
+  display: block;
+  max-width: 100%;
+  min-height: calc(1.5em + 24px + 3px);
   border-radius: var(--radius-lg);
   padding: 12px 14px;
+  text-align: left;
+}
+
+.ctl[type='date']::-webkit-date-and-time-value {
+  text-align: left;
+  margin: 0;
 }
 
 .ctl[aria-invalid='true'] {
