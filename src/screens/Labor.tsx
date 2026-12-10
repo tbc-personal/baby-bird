@@ -3,6 +3,7 @@ import {
   conditionalProbabilityInWindow,
   CALIBRATION,
   FIT_RESIDUALS,
+  LABOR_PANEL_FROM_DAY,
   mostLikelyDayFrom,
 } from '../lib/laborProbability';
 import {
@@ -17,6 +18,7 @@ import { LaborCurve } from '../components/LaborCurve';
 import { formatPercent } from '../lib/percent';
 import { datingFrom } from '../lib/storage';
 import { useAppState } from '../useAppState';
+import { EmptyState } from './Today';
 import { addDays } from 'date-fns';
 import './Labor.css';
 
@@ -33,6 +35,27 @@ export function LaborScreen({ today }: { today: Date }) {
 
   const progress = computeProgress(datingFrom(saved, inputDate), today);
   const { gestationalDays } = progress;
+
+  /*
+   * Today only links here from 34w0d, but #/labor still resolves earlier from a
+   * bookmark or a typed URL. The model has nothing useful to say before then:
+   * the curve starts at 34 weeks, so the today marker sat pinned to its left
+   * edge, and "0% have started labor" read as a finding rather than an artefact.
+   */
+  if (gestationalDays < LABOR_PANEL_FROM_DAY) {
+    const opens = addDays(progress.lmpEquivalent, LABOR_PANEL_FROM_DAY);
+    return (
+      <>
+        <div className="meta">
+          <a href={hrefFor({ name: 'today' })}>← Today</a>
+        </div>
+        <EmptyState
+          title={'Labor chances start at 34\u00a0weeks'}
+          body={`This panel opens on ${formatShortDate(opens)}.`}
+        />
+      </>
+    );
+  }
 
   const next7 = conditionalProbabilityInWindow(gestationalDays, gestationalDays + 7);
   const byDueDate = conditionalProbabilityInWindow(gestationalDays, GESTATION_DAYS);

@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { CALIBRATION, FIT_RESIDUALS } from '../lib/laborProbability';
 import { useAppState } from '../useAppState';
 import './Settings.css';
 
@@ -41,12 +42,15 @@ export function AboutContent() {
           </li>
           <li>
             Labor model: a two-part fit, one bell curve for preterm labor and one for term
-            labor, calibrated to Smith 2001 (median 283 days, 6% past 42 weeks), the
-            CDC/NCHS preterm share, and{' '}
+            labor, calibrated to Smith 2001 (median 283 days), the CDC/NCHS preterm share,
+            and the spread of term gestation from{' '}
             <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC3777570/">
               Jukic et al. 2013
             </a>
-            . Datayze inspired the feature; none of its data is used.
+            . Because it leaves out induction, it puts about{' '}
+            {(FIT_RESIDUALS.postTermShare * 100).toFixed(0)}% of pregnancies past 42 weeks,
+            against roughly {(CALIBRATION.postTermReferenceShare * 100).toFixed(0)}% in
+            delivery records. Datayze inspired the feature; none of its data is used.
           </li>
           <li>The bird comparisons are the author&rsquo;s own pairings.</li>
         </ul>
