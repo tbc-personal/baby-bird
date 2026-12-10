@@ -20,6 +20,7 @@ export interface ValidationReport {
     readonly unreviewedFacts: number;
     readonly weeksMissingFacts: number;
     readonly weeksMissingImage: number;
+    readonly weeksWithSexedPair: number;
   };
 }
 
@@ -29,6 +30,7 @@ const EMPTY_STATS = {
   unreviewedFacts: 0,
   weeksMissingFacts: 0,
   weeksMissingImage: 0,
+  weeksWithSexedPair: 0,
 } as const;
 
 export function validateComparisons(raw: unknown): ValidationReport {
@@ -114,6 +116,26 @@ export function validateComparisons(raw: unknown): ValidationReport {
   let unreviewedFacts = 0;
   let weeksMissingFacts = 0;
   let weeksMissingImage = 0;
+  let weeksWithSexedPair = 0;
+
+  // --- sexed photo pairs (docs/plans/sexed-bird-photos.md) ----------------
+  // Checked before the comparison-week skip below so a pair on a row that
+  // should not carry one is caught wherever it is.
+  for (const row of weeks) {
+    if (!row.sexedImages) continue;
+    if (row.kind !== 'bird') {
+      errors.push(
+        `week ${row.week} carries sexedImages, but only bird rows may (kind: ${row.kind ?? 'none'})`,
+      );
+    }
+    for (const sex of ['male', 'female'] as const) {
+      const variant = row.sexedImages[sex];
+      if (variant.provider !== 'commons' || !variant.file) {
+        errors.push(`week ${row.week} sexedImages.${sex} must be a Commons file`);
+      }
+    }
+    weeksWithSexedPair += 1;
+  }
 
   for (const row of weeks) {
     // Weeks before the first comparison week carry no data, by design. That
@@ -156,19 +178,26 @@ export function validateComparisons(raw: unknown): ValidationReport {
       unreviewedFacts,
       weeksMissingFacts,
       weeksMissingImage,
+      weeksWithSexedPair,
     },
   };
 }
 
-/** Commons rows name a file under `public/`; the script checks it exists. */
+/**
+ * Commons rows name a file under `public/`; the script checks it exists. Walks
+ * into `sexedImages` too, or the missing-file check would cover only the
+ * default photo of each paired week.
+ */
 export function referencedImageFiles(
   raw: unknown,
 ): ReadonlyArray<{ week: number; file: string }> {
   const parsed = comparisonsSchema.safeParse(raw);
   if (!parsed.success) return [];
   return parsed.data.weeks.flatMap((row) =>
-    row.image?.provider === 'commons' && row.image.file
-      ? [{ week: row.week, file: row.image.file }]
-      : [],
+    [row.image, row.sexedImages?.male, row.sexedImages?.female].flatMap((image) =>
+      image?.provider === 'commons' && image.file
+        ? [{ week: row.week, file: image.file }]
+        : [],
+    ),
   );
 }

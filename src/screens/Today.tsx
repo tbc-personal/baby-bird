@@ -16,7 +16,7 @@ import {
 } from '../lib/gestation';
 import { formatDateRange, formatShortDate } from '../lib/dates';
 import { hrefFor } from '../lib/router';
-import { datingFrom, isReviewMode } from '../lib/storage';
+import { datingFrom, isReviewMode, type BabySex } from '../lib/storage';
 import { weekRow } from '../data/comparisons';
 import { ComparisonCard } from '../components/ComparisonCard';
 import { LaborPanelCard } from '../components/LaborPanel';
@@ -102,7 +102,12 @@ export function TodayScreen({ today, week }: { today: Date; week: number | null 
           body="Counting starts from your period date, so the first two weeks are before conception."
         />
       ) : (
-        <WeekCard week={viewedWeek} units={settings.units} reviewMode={reviewMode} />
+        <WeekCard
+          week={viewedWeek}
+          units={settings.units}
+          babySex={settings.babySex}
+          reviewMode={reviewMode}
+        />
       )}
 
       {/*
@@ -259,10 +264,12 @@ function Arrow({
 export function WeekCard({
   week,
   units,
+  babySex = 'unknown',
   reviewMode,
 }: {
   week: number | null;
   units: 'imperial' | 'metric';
+  babySex?: BabySex;
   reviewMode: boolean;
 }) {
   const row = week === null ? null : weekRow(week);
@@ -274,7 +281,15 @@ export function WeekCard({
       />
     );
   }
-  return <ComparisonCard row={row} units={units} reviewMode={reviewMode} base={BASE_URL} />;
+  return (
+    <ComparisonCard
+      row={row}
+      units={units}
+      babySex={babySex}
+      reviewMode={reviewMode}
+      base={BASE_URL}
+    />
+  );
 }
 
 /*

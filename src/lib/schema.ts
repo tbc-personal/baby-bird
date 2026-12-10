@@ -103,6 +103,19 @@ export const imageSchema = z
   });
 export type ComparisonImage = z.infer<typeof imageSchema>;
 
+/**
+ * A male and a female photograph of the same species, for the weeks where the
+ * sexes look different at card size (docs/plans/sexed-bird-photos.md). Both or
+ * neither: a half-pair would make the "boy"/"girl" setting fall back silently
+ * on some weeks and not others. Each side is an ordinary Commons image, so the
+ * licence allowlist and attribution rules apply unchanged.
+ */
+export const sexedImagesSchema = z.object({
+  male: imageSchema,
+  female: imageSchema,
+});
+export type SexedImages = z.infer<typeof sexedImagesSchema>;
+
 export const weekSchema = z.object({
   week: z.number().int().min(1).max(42),
   lengthIn: z.number().positive().nullable(),
@@ -117,6 +130,8 @@ export const weekSchema = z.object({
   allAboutBirdsSlug: z.string().min(1).nullable(),
   ebirdSpeciesCode: z.string().min(1).nullable(),
   image: imageSchema.nullable(),
+  /** Bird rows only. See `sexedImagesSchema`. */
+  sexedImages: sexedImagesSchema.optional(),
   facts: z.array(factSchema),
   /** A comparison the author has not signed off on yet. No row carries one now. */
   proposed: z.boolean().optional(),

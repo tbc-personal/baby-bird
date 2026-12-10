@@ -32,8 +32,27 @@ describe('parseSavedState', () => {
       method: 'lmp',
       inputDate: '2026-03-29',
       cycleLength: 31,
-      settings: { units: 'metric', laborPanelEnabled: false, skin: 'cardinal' },
+      // Written before babySex existed: reads as 'unknown', the pre-feature behaviour.
+      settings: {
+        units: 'metric',
+        laborPanelEnabled: false,
+        skin: 'cardinal',
+        babySex: 'unknown',
+      },
     });
+  });
+
+  it('reads a stored baby sex, and ignores one it does not recognise', () => {
+    const record = (babySex: unknown) =>
+      JSON.stringify({
+        version: STATE_VERSION,
+        method: 'dueDate',
+        inputDate: '2027-01-03',
+        settings: { babySex },
+      });
+    expect(parseSavedState(record('female'))?.settings.babySex).toBe('female');
+    expect(parseSavedState(record('male'))?.settings.babySex).toBe('male');
+    expect(parseSavedState(record('girl'))?.settings.babySex).toBe('unknown');
   });
 
   it('upgrades a v1 record to a 28-day cycle, leaving its due date unmoved', () => {
@@ -48,7 +67,12 @@ describe('parseSavedState', () => {
       method: 'lmp',
       inputDate: '2026-03-29',
       cycleLength: DEFAULT_CYCLE_DAYS,
-      settings: { units: 'metric', laborPanelEnabled: false, skin: 'cardinal' },
+      settings: {
+        units: 'metric',
+        laborPanelEnabled: false,
+        skin: 'cardinal',
+        babySex: 'unknown',
+      },
     });
   });
 
@@ -176,6 +200,17 @@ describe('share links', () => {
         cycleLength: 28,
       }),
     ).toBe('https://x.dev/nestling/?m=dueDate&d=2027-01-03');
+  });
+
+  it('never carries anything but the method and due date', () => {
+    // The baby-sex setting is local only (ADR-006); buildShareLink takes no
+    // settings at all, and this pins the params so adding one is a visible change.
+    const link = buildShareLink('https://example.com/', {
+      method: 'dueDate',
+      inputDate: date('2027-01-03'),
+      cycleLength: DEFAULT_CYCLE_DAYS,
+    });
+    expect([...new URL(link).searchParams.keys()]).toEqual(['m', 'd']);
   });
 
   it('round-trips a built link', () => {

@@ -58,10 +58,27 @@ export default defineConfig({
         // ADR-006: never cache URLs carrying query strings, so a shared
         // ?m=&d= link cannot leak between users of a shared machine.
         globPatterns: ['**/*.{js,css,html,svg,png,jpg,webmanifest}', ...DEFAULT_SKIN_FONTS],
+        // Male/female bird photos (docs/plans/sexed-bird-photos.md) are only
+        // ever seen by someone who sets the option, so they are not downloaded
+        // at install; the runtime rule below caches each on first view. The
+        // `-male.jpg` / `-female.jpg` suffix is what makes this work, so it is
+        // a naming rule, not a convention.
+        globIgnores: ['**/node_modules/**', '**/*-male.jpg', '**/*-female.jpg'],
         navigateFallback: `${base}index.html`,
         navigateFallbackDenylist: [/\?/],
         ignoreURLParametersMatching: [/.*/],
         runtimeCaching: [
+          {
+            // Sexed bird photos, excluded from precache above. Same-origin and
+            // query-free, so caching one leaks nothing (ADR-006).
+            urlPattern: /\/images\/birds\/[^/]+-(?:male|female)\.jpg$/,
+            handler: 'CacheFirst',
+            options: {
+              cacheName: 'nestling-sexed-photos',
+              expiration: { maxEntries: 32, maxAgeSeconds: 60 * 60 * 24 * 365 },
+              cacheableResponse: { statuses: [200] },
+            },
+          },
           {
             // The skins that are not precached. Same-origin, immutable, and
             // carrying no query string, so caching one leaks nothing (ADR-006);
