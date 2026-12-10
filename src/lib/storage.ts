@@ -29,10 +29,20 @@ const READABLE_VERSIONS: readonly number[] = [1, STATE_VERSION];
 
 export type Units = 'imperial' | 'metric';
 
+/**
+ * Which bird photo to show on the weeks that have a male/female pair
+ * (docs/plans/sexed-bird-photos.md). This is data about an unborn child, so it
+ * is treated as more sensitive than a display preference: local only, never in
+ * the share link, cleared by "Forget my data", and `unknown` by default.
+ */
+export const BABY_SEXES = ['unknown', 'male', 'female'] as const;
+export type BabySex = (typeof BABY_SEXES)[number];
+
 export interface Settings {
   readonly units: Units;
   readonly laborPanelEnabled: boolean;
   readonly skin: SkinId;
+  readonly babySex: BabySex;
 }
 
 export interface SavedState {
@@ -56,7 +66,12 @@ export const DEFAULT_SETTINGS: Settings = {
   units: 'imperial',
   laborPanelEnabled: true,
   skin: 'puffin',
+  babySex: 'unknown',
 };
+
+function isBabySex(value: unknown): value is BabySex {
+  return typeof value === 'string' && (BABY_SEXES as readonly string[]).includes(value);
+}
 
 function isSkinId(value: unknown): value is SkinId {
   return typeof value === 'string' && (SKIN_IDS as readonly string[]).includes(value);
@@ -69,6 +84,9 @@ function readSettings(value: unknown): Settings {
     units: raw.units === 'metric' ? 'metric' : 'imperial',
     laborPanelEnabled: raw.laborPanelEnabled !== false,
     skin: isSkinId(raw.skin) ? raw.skin : DEFAULT_SETTINGS.skin,
+    // Records written before this field existed read as `unknown`, which is
+    // exactly the pre-feature behaviour, so no STATE_VERSION bump is needed.
+    babySex: isBabySex(raw.babySex) ? raw.babySex : DEFAULT_SETTINGS.babySex,
   };
 }
 

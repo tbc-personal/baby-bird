@@ -1,6 +1,7 @@
 import { useRef, useState } from 'react';
 import type { WeekRow } from '../lib/schema';
-import type { Units } from '../lib/storage';
+import type { BabySex, Units } from '../lib/storage';
+import { imageFor, sexTagFor } from '../lib/images';
 import {
   formatLength,
   formatWeight,
@@ -31,11 +32,13 @@ export function ComparisonCard({
   units,
   reviewMode,
   base,
+  babySex = 'unknown',
 }: {
   row: WeekRow;
   units: Units;
   reviewMode: boolean;
   base: string;
+  babySex?: BabySex;
 }) {
   const comparison = row.comparison ?? 'this week';
   const article = indefiniteArticle(comparison);
@@ -129,13 +132,20 @@ export function ComparisonCard({
   );
 
   function renderPhoto() {
-    const image = row.image;
+    const image = imageFor(row, babySex);
     const kind = row.kind ?? 'bird';
 
     const credit = <ImageCredit image={image} />;
 
     if (image?.provider === 'commons' && image.file) {
-      return <CommonsImage image={image} base={base} credit={credit} />;
+      return (
+        <CommonsImage
+          image={image}
+          base={base}
+          credit={credit}
+          tag={sexTagFor(row, babySex)}
+        />
+      );
     }
     // No photo sourced for this week yet (weeks 7, 9, 12, 13): the kind silhouette.
     return <PhotoComing kind={kind} />;

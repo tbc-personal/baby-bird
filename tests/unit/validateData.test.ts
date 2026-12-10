@@ -44,6 +44,7 @@ interface RawWeek {
   allAboutBirdsSlug: string | null;
   ebirdSpeciesCode: string | null;
   image: RawImage | null;
+  sexedImages?: { male: RawImage; female: RawImage };
   facts: RawFact[];
 }
 
@@ -346,6 +347,7 @@ describe('validateComparisons: malformed input', () => {
       unreviewedFacts: 0,
       weeksMissingFacts: 0,
       weeksMissingImage: 0,
+      weeksWithSexedPair: 0,
     });
   });
 });
@@ -414,6 +416,21 @@ describe('referencedImageFiles', () => {
     expect(result).toEqual([{ week: 20, file: 'images/week-30.jpg' }]);
   });
 
+  it('walks into sexed pairs', () => {
+    const weeks = withWeek(makeFile().weeks, 20, {
+      image: validCommonsImage(),
+      sexedImages: {
+        male: { ...validCommonsImage(), file: 'images/birds/m.jpg' },
+        female: { ...validCommonsImage(), file: 'images/birds/f.jpg' },
+      },
+    });
+    expect(referencedImageFiles(makeFile({ weeks }))).toEqual([
+      { week: 20, file: 'images/week-30.jpg' },
+      { week: 20, file: 'images/birds/m.jpg' },
+      { week: 20, file: 'images/birds/f.jpg' },
+    ]);
+  });
+
   it('returns an empty array for invalid input', () => {
     expect(referencedImageFiles(null)).toEqual([]);
     expect(referencedImageFiles({})).toEqual([]);
@@ -436,5 +453,46 @@ describe('sanity: fixture matches the gestation constants', () => {
     expect(weeks[0]?.week).toBe(1);
     expect(weeks[weeks.length - 1]?.week).toBe(LAST_COMPARISON_WEEK);
     expect(FIRST_COMPARISON_WEEK).toBe(3);
+  });
+});
+
+describe('validateComparisons: sexed photo pairs', () => {
+  const pair = () => ({
+    male: { ...validCommonsImage(), file: 'images/birds/m.jpg' },
+    female: { ...validCommonsImage(), file: 'images/birds/f.jpg' },
+  });
+
+  it('accepts a pair on a bird row and counts it', () => {
+    const weeks = withWeek(makeFile().weeks, 30, { sexedImages: pair() });
+    const report = validateComparisons(makeFile({ weeks }));
+    expect(report.errors).toEqual([]);
+    expect(report.stats.weeksWithSexedPair).toBe(1);
+  });
+
+  it('rejects a half pair', () => {
+    const { male } = pair();
+    const weeks = withWeek(makeFile().weeks, 30, {
+      sexedImages: { male } as unknown as NonNullable<RawWeek['sexedImages']>,
+    });
+    const report = validateComparisons(makeFile({ weeks }));
+    expect(report.errors.some((e) => e.includes('sexedImages.female'))).toBe(true);
+  });
+
+  it('rejects a pair on a non-bird row', () => {
+    const egg = makeFile().weeks.find((w) => w.kind === 'egg');
+    if (!egg) throw new Error('fixture has no egg week');
+    const weeks = withWeek(makeFile().weeks, egg.week, { sexedImages: pair() });
+    const report = validateComparisons(makeFile({ weeks }));
+    expect(report.errors).toContain(
+      `week ${egg.week} carries sexedImages, but only bird rows may (kind: egg)`,
+    );
+  });
+
+  it('rejects a side that is not a Commons file', () => {
+    const weeks = withWeek(makeFile().weeks, 30, {
+      sexedImages: { ...pair(), female: { provider: null } },
+    });
+    const report = validateComparisons(makeFile({ weeks }));
+    expect(report.errors).toContain('week 30 sexedImages.female must be a Commons file');
   });
 });

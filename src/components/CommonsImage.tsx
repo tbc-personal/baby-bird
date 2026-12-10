@@ -11,15 +11,18 @@ export function CommonsImage({
   image,
   base,
   credit,
+  tag = null,
 }: {
   image: ComparisonImage;
   base: string;
+  /** Corner tag, e.g. "Male" when a sexed variant is showing. */
+  tag?: string | null;
   /** Rendered in the corner of the frame; see `ImageCredit`. */
   credit?: React.ReactNode;
 }) {
   if (!image.file) return null;
   return (
-    <PhotoFrame tag={null} credit={credit}>
+    <PhotoFrame tag={tag} credit={credit}>
       <img
         className="photo__img"
         src={`${base}${image.file.replace(/^\/+/, '')}`}

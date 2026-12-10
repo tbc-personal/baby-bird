@@ -34,6 +34,7 @@ console.log(
     `facts:                  ${stats.facts} (${stats.unreviewedFacts} unreviewed)`,
     `weeks missing facts:    ${stats.weeksMissingFacts}`,
     `weeks missing an image: ${stats.weeksMissingImage}`,
+    `weeks with a sexed pair: ${stats.weeksWithSexedPair}`,
   ].join('\n'),
 );
 

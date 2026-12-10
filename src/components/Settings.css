@@ -74,3 +74,11 @@
   color: var(--secondary);
   font-weight: 700;
 }
+
+.segmented--three {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.toggle__help {
+  margin: 0 0 8px;
+}
