@@ -39,7 +39,7 @@ beforeEach(() => {
 });
 
 describe('Today screen (mockup 2)', () => {
-  it('shows the header, the big line and the card', () => {
+  it('shows the header, the big line, and the card', () => {
     saveLmp('2026-03-29');
     renderToday('2026-09-06');
 
@@ -306,7 +306,7 @@ describe('looking ahead and back', () => {
     );
   });
 
-  it('shows a future week, its offset and its calendar dates', () => {
+  it('shows a future week, its offset, and its calendar dates', () => {
     saveLmp('2026-03-29');
     renderToday(AT_WEEK_23, 24);
 

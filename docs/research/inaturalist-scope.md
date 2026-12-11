@@ -1,6 +1,6 @@
 # Scoping iNaturalist as a second image source
 
-Written 2026-09-13, after weeks 7, 9, 12 and 13 were parked on "Photo coming"
+Written 2026-09-13, after weeks 7, 9, 12, and 13 were parked on "Photo coming"
 because Wikimedia Commons has no usable egg photograph for any of them.
 
 **Verdict up front: it solves week 7, probably not weeks 9 and 12, and
@@ -93,7 +93,7 @@ none of the backoff machinery that makes the Commons crawl take an hour.
 **New work.**
 
 1. `scripts/survey-inaturalist.ts` — query by taxon and annotation, filter on
-   photo licence, rank on `faves_count`, dimensions and orientation, emit the
+   photo licence, rank on `faves_count`, dimensions, and orientation, emit the
    same review-sheet format. Simpler than the Commons version: the annotations do
    the subject-matching the Commons scorer had to guess at.
 2. **Schema change.** `IMAGE_PROVIDERS` is `['commons']`; this adds a

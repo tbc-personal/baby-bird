@@ -38,7 +38,7 @@ icons from `public/favicon.svg`, `npm run fit-labor-model` re-derives the labor 
 
 | Gap                                                                                                                                                | Where                                                |
 | -------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------- |
-| Weeks 7, 9, 12 and 13 have no Commons photo yet; those cards show a kind silhouette tagged "Photo coming"                                          | `docs/CURATING-PHOTOS.md`                            |
+| Weeks 7, 9, 12, and 13 have no Commons photo yet; those cards show a kind silhouette tagged "Photo coming"                                         | `docs/CURATING-PHOTOS.md`                            |
 | 24 of 120 bird facts are still `reviewed: false`                                                                                                   | `docs/research/fact-check-summary.md`, ADR-004       |
 | The labor model's preterm target rests on two unverified adjustment factors, and it puts more pregnancies past 42 weeks than delivery records show | `docs/decisions/ADR-005-datayze-derived-features.md` |
 
@@ -57,7 +57,7 @@ icons from `public/favicon.svg`, `npm run fit-labor-model` re-derives the labor 
 - From 34 weeks, see the chance of going into labor in the next week, re-derived from published studies.
 - Seven skins named for birds: Puffin, Kingfisher, Bluebird, Green Heron, Oriole, Goldfinch, Cardinal.
 - Setup and About are one page, reached from the sliders tab: the date first, then display settings,
-  sources, credits and "Forget my data".
+  sources, credits, and "Forget my data".
 - Works as an installable web app. Data stays on your device.
 
 ## Naming

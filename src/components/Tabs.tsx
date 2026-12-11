@@ -19,7 +19,7 @@ const TABS = [
  * focusable rather than as a link that goes nowhere.
  *
  * Setup shows the sliders mark instead of a word. It absorbed About, so it now
- * covers the date, the display settings and the credits, and no single label
+ * covers the date, the display settings, and the credits, and no single label
  * covered all three; the icon carries its name in `aria-label` and `title`.
  */
 export function Tabs({ route, hasDate }: { route: Route; hasDate: boolean }) {

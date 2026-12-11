@@ -37,7 +37,7 @@ All About Birds, which cannot be opened from this environment and whose text ADR
 forbids reusing anyway. A dozen or so cited a real, readable page that simply does not
 contain the claim: week 22 cited `Structural_coloration`, which never mentions blue jays;
 week 30's crow face-recognition fact cited a Wikipedia article with no mention of faces,
-masks or Marzluff. Every replacement URL was checked to return HTTP 200.
+masks, or Marzluff. Every replacement URL was checked to return HTTP 200.
 
 ## What changed since the work order was written
 
@@ -57,7 +57,7 @@ longer true — network access was opened for this session. Reachability now:
 So this pass is stronger than the work order anticipated — verdicts rest on full article
 text, not snippets — with one hole: the single most-cited source (74 of 123 facts) is the
 one that stayed shut. Those facts were checked against Wikipedia, Audubon, Birds of the
-World and primary literature instead, and the reports say per fact which source was
+World, and primary literature instead, and the reports say per fact which source was
 actually read.
 
 ## Fix these first
@@ -77,7 +77,7 @@ Nine facts need their **text** changed, not just their citation. In rough priori
 | 24   | Digs into ant nests with a long barbed tongue        | "Barbed" may be drift from another woodpecker; one source explicitly contrasts the flicker's smooth sticky tongue with a barbed one. Confirm or cut the word.                                                                                                                                                                                                                 |
 
 Week 3 ("Grain of grit") is a separate call: the whole comparison is `proposed: true`, and
-its only citation is the Wikipedia "Gizzard" article, which mentions neither grouse, doves
+its only citation is the Wikipedia "Gizzard" article, which mentions neither grouse, doves,
 nor roadsides. The substance checks out against sources that could be read; the comparison
 still needs your sign-off before its citation is worth fixing.
 

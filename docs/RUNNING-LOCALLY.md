@@ -43,7 +43,7 @@ cd ~/Desktop/baby-bird-main
 ```
 
 Check you are in the right place with `ls` (Mac) or `dir` (Windows): you should see
-`package.json`, `src` and `docs`.
+`package.json`, `src`, and `docs`.
 
 ## 4. Install the dependencies — once per download
 

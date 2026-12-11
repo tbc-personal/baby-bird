@@ -224,7 +224,7 @@ export function ProgressHeader({
 
 /**
  * One of the two header arrows. A link rather than a button, because it changes
- * the route: it should middle-click, long-press and keyboard like navigation,
+ * the route: it should middle-click, long-press, and keyboard like navigation,
  * which is what it now is.
  *
  * At either end of the range it renders as a span rather than vanishing, so the

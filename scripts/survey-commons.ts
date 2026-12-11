@@ -55,7 +55,7 @@ const SHORTLIST = 6;
  * Eastern Bluebird files — about a third of every bird week's pool, silently,
  * since the first survey. "audubon" matched photographs taken at Audubon
  * sanctuaries. Both kinds of plate are still caught structurally, by plate,
- * lithograph, engraving, illustration and the rest.
+ * lithograph, engraving, illustration, and the rest.
  */
 const NOT_A_PHOTOGRAPH =
   /\b(plate|lithograph|engrav|etching|drawing|drawn|illustration|painting|painted|watercolou?r|sketch|woodcut|chromolith|print|artwork|diagram|icon|logo|stamp|coin|banknote|cover|book|handbook|manual|iconograph|nederlandsche|naumann|gould)\b/i;
@@ -479,7 +479,7 @@ function score(file: FileInfo, kind: 'egg' | 'bird', prefer: RegExp | null): Sco
  * Needed because `articleImages` reads Wikipedia's whole image list for the
  * article, and that list is not just the article's photographs — it carries the
  * page furniture too. The Eastern Bluebird article contributed a fritillary
- * butterfly, an elk and a caribou, none of which any other filter here would
+ * butterfly, an elk, and a caribou, none of which any other filter here would
  * have caught, and any of which could have surfaced in a shortlist carrying
  * somebody else's Featured Picture badge.
  */
@@ -520,7 +520,7 @@ const weekArg = args[args.indexOf('--weeks') + 1];
 /**
  * `--prefer <regex>` lifts candidates matching it to the top of the shortlist.
  *
- * Scoring knows about badges, crops and usage; it knows nothing about which bird
+ * Scoring knows about badges, crops, and usage; it knows nothing about which bird
  * the author wants to look at. Week 20 is the case it was added for: every
  * Eastern Bluebird candidate was shippable and well-ranked, and the author
  * wanted the male, whose colour is the point of the card. `--prefer '\bmale\b'`

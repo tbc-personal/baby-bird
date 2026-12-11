@@ -11,7 +11,7 @@ import { useDisclosure } from './useDisclosure';
  * button is always visible over the photo, so nothing about the licence is
  * hidden — it is disclosed rather than omitted.
  *
- * Cornell's credit guidance wants the photographer, the library and the ML
+ * Cornell's credit guidance wants the photographer, the library, and the ML
  * number; Commons wants the author, the licence by name with a link, and a
  * link back to the file.
  */

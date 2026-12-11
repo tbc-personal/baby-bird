@@ -1,7 +1,7 @@
 /**
  * The one way to write `data/comparisons.json` back to disk.
  *
- * Three scripts edit that file — `mark-reviewed`, `apply-fact-check` and
+ * Three scripts edit that file — `mark-reviewed`, `apply-fact-check`, and
  * `fetch-commons-images` — and each of them used to serialise it with a bare
  * `JSON.stringify(data, null, 2)`. The committed file is Prettier-formatted, so
  * that reformatted every single-URL `sources` array from one line to three: a

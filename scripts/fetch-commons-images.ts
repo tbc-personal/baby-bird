@@ -15,7 +15,7 @@
  * with sharp, and write the `image` object into `data/comparisons.json`.
  *
  * To swap a photo, change `commonsTitle` in the picks file and re-run. Nothing
- * here is guesswork about attribution: author, licence, licence URL and source
+ * here is guesswork about attribution: author, licence, licence URL, and source
  * URL all come from the API response, so the credit line under each card is
  * whatever Commons actually says.
  *

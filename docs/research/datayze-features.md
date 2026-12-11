@@ -66,4 +66,4 @@ From the [Miscarriage Probability Chart](https://datayze.com/miscarriage-chart) 
 
 ## 3. Other Datayze pregnancy tools worth noting (not requested)
 
-Datayze's [pregnancy category](https://datayze.com/?category=pregnancy) also lists a due-date calculator, a twin miscarriage chart, a fetal-size chart and a daily labor chart. Only the two above were asked about. The due-date arithmetic (LMP + 280 days; conception + 266 days) is standard and needs no source.
+Datayze's [pregnancy category](https://datayze.com/?category=pregnancy) also lists a due-date calculator, a twin miscarriage chart, a fetal-size chart, and a daily labor chart. Only the two above were asked about. The due-date arithmetic (LMP + 280 days; conception + 266 days) is standard and needs no source.

@@ -29,7 +29,7 @@ describe('every comparison week carries facts that follow ADR-004', () => {
     expect(all).toHaveLength(120);
 
     // `npm run mark-reviewed` derives these from the report summary tables.
-    // Anything the pass called partly supported, contradicted or unverifiable —
+    // Anything the pass called partly supported, contradicted, or unverifiable —
     // and every fact it rewrote — stays unreviewed, so the draft chip in review
     // mode shows exactly the rows still wanting the author's eye.
     const unreviewed = all.filter((fact) => !fact.reviewed);
