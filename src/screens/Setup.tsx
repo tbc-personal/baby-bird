@@ -63,7 +63,7 @@ function methodInfo(id: DatingMethod) {
 /**
  * Setup, which since v0.1.0 is also About: one page, four sections, in the order
  * you need them. The date comes first because it is the only thing the app
- * cannot work without; display settings, sources and credits sit underneath it,
+ * cannot work without; display settings, sources, and credits sit underneath it,
  * where they are reachable but not in the way.
  *
  * Merging the two screens is what turned the bottom bar from four tabs into

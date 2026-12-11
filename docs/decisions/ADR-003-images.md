@@ -17,7 +17,7 @@ public domain. Anything else is rejected by the schema, not by judgement.
 Attribution is never hand-typed. `npm run commons-images` reads the curated
 picks from `docs/research/commons-images.json`, fetches each file's metadata
 from the Commons API, refuses any licence off the list, downloads and resizes,
-and writes `author`, `license`, `licenseUrl` and `sourceUrl` into the row's
+and writes `author`, `license`, `licenseUrl`, and `sourceUrl` into the row's
 `image` object. The card shows them behind an "i" disclosure in the corner of
 the photo.
 
@@ -48,7 +48,7 @@ to be and both wasted time:
   which are never evidence about what a browser gets.
 
 If Cornell ever exempts the embed endpoint, the route has to be rebuilt; the
-component, the URL template and the `mlAssetId` schema fields were all deleted.
+component, the URL template, and the `mlAssetId` schema fields were all deleted.
 
 **Audubon is not an alternative.** Their terms reserve all rights, apply no
 Creative Commons licence, permit only personal non-commercial copying, and
@@ -69,7 +69,7 @@ there and re-run. `docs/CURATING-PHOTOS.md` is the walkthrough.
 
 ### Coverage
 
-36 of the 40 comparison weeks have a photo. **Weeks 7, 9, 12 and 13 do not**,
+36 of the 40 comparison weeks have a photo. **Weeks 7, 9, 12, and 13 do not**,
 and render the kind silhouette tagged "Photo coming" — a state the app is fully
 usable in, and the only image state left now that nothing loads over the
 network.

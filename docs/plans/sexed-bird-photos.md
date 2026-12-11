@@ -72,7 +72,7 @@ Merganser, 36 Wood Duck, 39 Mallard, 40 Snowy Owl.** The same eight this plan
 guessed at before verification.
 
 **Tier B — real but marginal (5 weeks):** 24 Northern Flicker and 31 Pileated
-Woodpecker (malar stripe only), 42 Osprey and 29 American Barn Owl (a tendency,
+Woodpecker (malar stripe only), 42 Osprey, and 29 American Barn Owl (a tendency,
 not a mark), 15 Ruby-crowned Kinglet (**drop** — the male conceals the patch).
 Osprey and Barn Owl were wrongly filed as monomorphic in the first draft.
 
@@ -237,7 +237,7 @@ sign-off on tier A, the five ⚠ tier B rows, week 40's photo identification, an
 **Phase 1 — schema and selection, invisible.** `sexedImages` in the schema, the
 four validator rules, `imageFor()`, unit tests. Ships with no data and changes
 nothing.
-Done when: `npm run validate-data`, `npm run lint`, `npm run typecheck` and
+Done when: `npm run validate-data`, `npm run lint`, `npm run typecheck`, and
 `npm test` pass, with tests covering the half-pair rejection, the
 non-bird-row rejection, and the `imageFor` truth table.
 
@@ -249,7 +249,7 @@ Done when: a v2 localStorage record still parses; `buildShareLink` has a test
 asserting it carries no sex; the control is hidden when no row carries a pair.
 
 **Phase 3 — curate tier A.** Per `docs/CURATING-PHOTOS.md`, in two batches so
-the pipeline is proved on a small one first. Suggest weeks 20, 36 and 39 first —
+the pipeline is proved on a small one first. Suggest weeks 20, 36, and 39 first —
 the three most obvious pairs, all with a usable male already. Then 14, 21, 25,
 32, 40. Each variant: `survey-commons --prefer`, human pick, `crop-preview`,
 `objectPosition`, alt text, `commons-images`.

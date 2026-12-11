@@ -49,3 +49,10 @@ a lucky guess from a verified finding.
 
 Flag any prose you compose for the user's own documents so they can review it
 for voice. This file is Claude-authored; edit freely.
+
+Use the serial (Oxford) comma in every list of three or more: "seeds, eggs,
+and birds", "red, white, or blue". This applies everywhere text is written in
+this repo: UI strings, bird facts and alt text, docs, ADRs, code comments, and
+test names. Two-item pairs take no comma ("light and dark"). Leave quoted
+material alone: blockquotes and quoted source text in `docs/research/` must
+match their sources verbatim (`npm run verify-fact-check` checks them).

@@ -76,7 +76,7 @@ tiers below.
 None of these were in the plan, and all four are ways a curated photograph could
 be labelled with the wrong sex.
 
-1. **Eclipse plumage, weeks 32, 36 and 39.** The merganser's description is
+1. **Eclipse plumage, weeks 32, 36, and 39.** The merganser's description is
    explicitly "in breeding plumage", and male ducks in eclipse resemble females.
    A "male" pick must be a breeding-plumage bird or the two cards show nearly
    the same duck.
@@ -90,7 +90,7 @@ be labelled with the wrong sex.
    stays in tier A only because we choose the individual — the pick has to be a
    clear example of each, not a median one.
 4. **The existing week 40 photo is unidentified.** Its alt text reads "white
-   with fine dark barring", which given the above could be a male, a female or
+   with fine dark barring", which given the above could be a male, a female, or
    an immature. It cannot be promoted into a pair without checking the Commons
    file's own identification.
 
@@ -159,7 +159,7 @@ Three carry a real but sub-threshold difference:
   blue color."
 
 Cedar Waxwing (19), Tufted Titmouse (18), American Crow (30), Ring-billed Gull
-(34) and Common Tern (26) have no sex-linked plumage difference described at
+(34), and Common Tern (26) have no sex-linked plumage difference described at
 all.
 
 ## Where this leaves the feature

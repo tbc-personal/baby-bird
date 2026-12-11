@@ -1,7 +1,7 @@
 # Curating the photos
 
 How to get a photograph onto every week's card. All weeks come from Wikimedia
-Commons; weeks 3, 4, 5 and 6 are done, and weeks 7, 9, 12 and 13 are the
+Commons; weeks 3, 4, 5, and 6 are done, and weeks 7, 9, 12, and 13 are the
 remaining work — every other bird week (14–42) already has a curated photo.
 
 The Macaulay Library route this document used to describe is dead. Cornell put
@@ -104,7 +104,7 @@ npm run commons-images
 
 That fetches each file's metadata, **refuses any licence not on ADR-003's
 allowed list**, downloads at 900px, re-encodes with sharp, and writes the
-`image` object into `data/comparisons.json`. Author, licence, licence URL and
+`image` object into `data/comparisons.json`. Author, licence, licence URL, and
 source URL all come from the API response, so the credit line under each card is
 whatever Commons actually says — never a guess. `--dry-run` reports without
 writing.
@@ -137,7 +137,7 @@ and no-derivatives licences are not on it and never will be — they would put t
 same constraint on the app that killed the Macaulay route.
 
 Attribution is a licence condition, not a courtesy. Every Commons row must carry
-`author`, `license`, `licenseUrl` and `sourceUrl`, and the schema rejects the row
+`author`, `license`, `licenseUrl`, and `sourceUrl`, and the schema rejects the row
 if any is missing.
 
 ---
@@ -147,7 +147,7 @@ if any is missing.
 **Week 3 (grain of grit)** has none. No usable Commons image of gizzard grit
 exists — searches return scanned pages from pre-1920 poultry manuals. It is also
 the one comparison still marked `proposed: true`, and the fact-check found its
-only citation never mentions grouse, doves or roadsides. Settle whether the
+only citation never mentions grouse, doves, or roadsides. Settle whether the
 comparison stays before spending time on a picture for it.
 
 A week with no image renders the kind silhouette tagged "Photo coming", which is

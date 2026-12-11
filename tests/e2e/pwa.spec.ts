@@ -7,7 +7,7 @@ import { pinClock } from './clock';
  * Lighthouse 12 removed the PWA category, so there is no longer a
  * "PWA installability" score to point at. These assertions are the criteria
  * Chromium actually applies: a manifest with a name, a start URL, a standalone
- * display mode and a 192px and a 512px icon, plus a service worker with a fetch
+ * display mode, and a 192px and a 512px icon, plus a service worker with a fetch
  * handler. Checking them directly is also stricter than a category score, since
  * a failure names the missing field.
  */
@@ -171,7 +171,7 @@ test('a skin picked online still renders offline (ADR-007)', async ({ page, cont
   await context.setOffline(true);
   await page.reload();
 
-  // The skin, the Today card and the display face all survive the reload.
+  // The skin, the Today card, and the display face all survive the reload.
   await expect(page.locator('html')).toHaveAttribute('data-skin', 'cardinal');
   await page.goto('/#/');
   await expect(page.getByRole('heading', { level: 2 })).toContainText('Atlantic Puffin');

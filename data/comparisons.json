@@ -1,5 +1,5 @@
 {
-  "$comment": "Single source of truth for the week-by-week comparisons. Fetal length and weight come from the author's CSV (drawn from datayze.com); the bird and seed pairings are the author's own. Weeks 1 and 2 carry no comparison by design - they precede conception - so the table runs weeks 3 to 42. image objects are written by `npm run commons-images` from the picks in docs/research/commons-images.json; never hand-type the attribution fields. Weeks 7, 9, 12 and 13 have no photo yet. facts follow ADR-004, which `npm run validate-data` enforces; `reviewed` is set only by a person or, narrowly, by `npm run mark-reviewed` - see ADR-004 for what it means. scientificName, wikipediaTitle, allAboutBirdsSlug and ebirdSpeciesCode were filled during planning; `npm run check-links` verifies the ones that resolve to a URL.",
+  "$comment": "Single source of truth for the week-by-week comparisons. Fetal length and weight come from the author's CSV (drawn from datayze.com); the bird and seed pairings are the author's own. Weeks 1 and 2 carry no comparison by design - they precede conception - so the table runs weeks 3 to 42. image objects are written by `npm run commons-images` from the picks in docs/research/commons-images.json; never hand-type the attribution fields. Weeks 7, 9, 12, and 13 have no photo yet. facts follow ADR-004, which `npm run validate-data` enforces; `reviewed` is set only by a person or, narrowly, by `npm run mark-reviewed` - see ADR-004 for what it means. scientificName, wikipediaTitle, allAboutBirdsSlug, and ebirdSpeciesCode were filled during planning; `npm run check-links` verifies the ones that resolve to a URL.",
   "lengthConvention": "Crown-rump length through week 20; crown-heel length from week 21 (this is why length jumps between weeks 20 and 21).",
   "weeks": [
     {
@@ -146,7 +146,7 @@
       },
       "facts": [
         {
-          "text": "White proso millet is what ground feeders want first: juncos, doves and native sparrows.",
+          "text": "White proso millet is what ground feeders want first: juncos, doves, and native sparrows.",
           "sources": ["https://en.wikipedia.org/wiki/Proso_millet"],
           "reviewed": true
         },
@@ -524,7 +524,7 @@
           "reviewed": true
         },
         {
-          "text": "The female builds, incubates and feeds alone; the male takes no part after mating.",
+          "text": "The female builds, incubates, and feeds alone; the male takes no part after mating.",
           "sources": ["https://en.wikipedia.org/wiki/Ruby-throated_hummingbird"],
           "reviewed": true
         }
@@ -691,7 +691,7 @@
       },
       "facts": [
         {
-          "text": "Titmice line the nest cup with hair, sometimes plucking it from a live squirrel, dog or person.",
+          "text": "Titmice line the nest cup with hair, sometimes plucking it from a live squirrel, dog, or person.",
           "sources": ["https://en.wikipedia.org/wiki/Tufted_titmouse"],
           "reviewed": true
         },
@@ -855,7 +855,7 @@
       "image": {
         "provider": "commons",
         "credit": null,
-        "altText": "A Blue Jay in sharp profile on a branch, its barred blue wing, white face and black neck ring all clear.",
+        "altText": "A Blue Jay in sharp profile on a branch, its barred blue wing, white face, and black neck ring all clear.",
         "objectPosition": null,
         "file": "images/birds/blue-jay.jpg",
         "author": "catherine_g",
@@ -1025,7 +1025,7 @@
       "image": {
         "provider": "commons",
         "credit": null,
-        "altText": "A Common Tern standing at the water's edge in summer plumage, black cap, red bill and pale grey wings.",
+        "altText": "A Common Tern standing at the water's edge in summer plumage, black cap, red bill, and pale grey wings.",
         "objectPosition": null,
         "file": "images/birds/common-tern.jpg",
         "author": "MPF",
@@ -1213,7 +1213,7 @@
           "reviewed": true
         },
         {
-          "text": "The nest is a bulky stick basket lined with bark, moss and hair.",
+          "text": "The nest is a bulky stick basket lined with bark, moss, and hair.",
           "sources": ["https://www.audubon.org/field-guide/bird/american-crow"],
           "reviewed": true
         }
@@ -1250,7 +1250,7 @@
           "reviewed": true
         },
         {
-          "text": "Its abandoned cavities become nest sites for owls, ducks and swifts that cannot dig their own.",
+          "text": "Its abandoned cavities become nest sites for owls, ducks, and swifts that cannot dig their own.",
           "sources": ["https://en.wikipedia.org/wiki/Pileated_woodpecker"],
           "reviewed": true
         },
@@ -1329,7 +1329,7 @@
       },
       "facts": [
         {
-          "text": "Green Herons drop insects, feathers or bread on the water as bait and wait for a fish to rise to it.",
+          "text": "Green Herons drop insects, feathers, or bread on the water as bait and wait for a fish to rise to it.",
           "sources": [
             "https://en.wikipedia.org/wiki/Green_heron",
             "https://www.pa.gov/agencies/pgc/wildlife/discover-pa-wildlife/herons/green-heron.html"
@@ -1456,7 +1456,7 @@
       "image": {
         "provider": "commons",
         "credit": null,
-        "altText": "A male Wood Duck on the water, its green-and-white patterned head, red eye and chestnut breast in full colour.",
+        "altText": "A male Wood Duck on the water, its green-and-white patterned head, red eye, and chestnut breast in full colour.",
         "objectPosition": null,
         "file": "images/birds/wood-duck.jpg",
         "author": "Chuck Homler d/b/a FocusOnwWildlife",

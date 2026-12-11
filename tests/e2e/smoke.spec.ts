@@ -12,7 +12,7 @@ test.beforeEach(async ({ page }) => {
   await pinClock(page);
 });
 
-test('setup, today, timeline and the week card', async ({ page }) => {
+test('setup, today, timeline, and the week card', async ({ page }) => {
   await page.goto('/#/setup');
 
   await expect(page.getByRole('heading', { name: 'Nestling' })).toBeVisible();

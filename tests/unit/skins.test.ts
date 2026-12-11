@@ -55,7 +55,7 @@ describe('the registry', () => {
     expect(getSkin('pelican' as never).id).toBe('puffin');
   });
 
-  it('gives every skin an id matching its key, a label and a bird', () => {
+  it('gives every skin an id matching its key, a label, and a bird', () => {
     for (const [id, skin] of Object.entries(SKINS)) {
       expect(skin.id).toBe(id);
       expect(skin.label.length).toBeGreaterThan(0);
@@ -183,7 +183,7 @@ describe('the ADR-007 table colors are used as given', () => {
   it.each(SKIN_LIST.map((skin) => [skin.label, skin] as const))('%s', (_label, skin) => {
     const row = TABLE[skin.id];
     expect(row).toBeDefined();
-    // ground, ink, accent and highlight are used verbatim.
+    // ground, ink, accent, and highlight are used verbatim.
     expect(skin.light.ground.toUpperCase()).toBe(row?.ground);
     expect(skin.light.ink.toUpperCase()).toBe(row?.ink);
     expect(skin.light.accent.toUpperCase()).toBe(row?.accent);
@@ -234,7 +234,7 @@ describe('dark is actually darker than light', () => {
 });
 
 describe('applySkin', () => {
-  it('writes light tokens, a dark media block and a data-theme block', () => {
+  it('writes light tokens, a dark media block, and a data-theme block', () => {
     const css = skinCss(SKINS.cardinal);
     expect(css).toContain('--ground: #FAF5F2;');
     expect(css).toContain('@media (prefers-color-scheme: dark)');

@@ -1,6 +1,6 @@
 /**
  * The three-sliders mark for the Setup tab. Since Setup absorbed About it holds
- * the date, the display settings and the credits, and no single word covered
+ * the date, the display settings, and the credits, and no single word covered
  * all three; the sliders read as "the place where things are set".
  *
  * `currentColor` throughout so the tab's active and disabled states carry.
